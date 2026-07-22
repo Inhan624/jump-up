@@ -1,40 +1,14 @@
-import { Button as ButtonPrimitive } from "@base-ui/react/button";
-import { cva } from "class-variance-authority";
-
-import { cn } from "@/lib/utils";
-
-const buttonVariants = cva(
-  "group/button inline-flex shrink-0 items-center justify-center rounded-lg border border-transparent",
-  {
-    variants: {
-      variant: {
-        default: "bg-primary text-primary-foreground",
-        outline: "border-border bg-background",
-      },
-      size: {
-        default: "h-8 px-2.5",
-        sm: "h-7 px-2",
-      },
-    },
-    defaultVariants: {
-      variant: "default",
-      size: "default",
-    },
-  }
-);
-
 function Button({
   className,
   variant = "default",
   size = "default",
   ...props
 }) {
+  const variantClass = variant === "outline" ? "border-border bg-background" : "bg-primary text-primary-foreground";
+  const sizeClass = size === "sm" ? "h-7 px-2" : "h-8 px-2.5";
   return (
-    <ButtonPrimitive
-      className={cn(
-        buttonVariants({ variant, size }),
-        className
-      )}
+    <button
+      className={`inline-flex shrink-0 items-center justify-center rounded-lg border border-transparent ${variantClass} ${sizeClass} ${className ?? ""}`}
       {...props}
     />
   );
